@@ -13,14 +13,18 @@ public class App {
 
         List<String> eposter = new ArrayList<>();
         List<String> bannlista = new ArrayList<>();
+        List<String> vipsLista = new ArrayList<>();
+        List<String> volontärerLista = new ArrayList<>();
         try{
             eposter = Files.readAllLines(Path.of("src/epost.txt"));
             bannlista = Files.readAllLines(Path.of("src/bannLista.txt"));
+            vipsLista = Files.readAllLines(Path.of("src/vips.txt"));
+            volontärerLista = Files.readAllLines(Path.of("src/volontärer.txt"));
         }catch(Exception a){
             System.out.println("Fel på meddelande " + a);
         }
 
-        System.out.println("Skriv in din email adress");
+ /*        System.out.println("Skriv in din email adress");
         String userEmail = scanner.nextLine();
         scanner.nextLine();
 
@@ -47,6 +51,23 @@ public class App {
             System.out.println(string);
         }
         System.out.println("Antal: " + filtrerad.size());
+*/
+
+        Set<String> vips_set = new HashSet<>();
+        Set<String> volontärer_set = new HashSet<>();
+        Set<String> superVolontärer = new HashSet<>();
+
+        vips_set.addAll(vipsLista);
+        volontärer_set.addAll(volontärerLista);
+        
+        volontärer_set.retainAll(vips_set);
+
+        superVolontärer.addAll(volontärer_set);
+        
+
+        for (String string : superVolontärer) {
+            System.out.println(string);
+        }
 
     }
 }
